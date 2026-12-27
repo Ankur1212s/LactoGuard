@@ -1,13 +1,14 @@
 // Netlify Serverless Function: /api/telemetry (ESM with MongoDB Atlas persistence)
 import { MongoClient } from "mongodb";
 
-const MONGO_URI = process.env.MONGO_URI || "mongodb+srv://antigravity:Ankur1212s@cluster0.ohbtqbk.mongodb.net/lactoguard?retryWrites=true&w=majority&appName=Cluster0";
+const MONGO_URI = process.env.MONGO_URI; // set in Netlify -> Site settings -> Environment variables (never hardcode)
 const DB_NAME = "lactoguard";
 const COLLECTION_NAME = "telemetry_logs";
 
 let cachedClient = null;
 
 async function getMongoCollection() {
+  if (!MONGO_URI) throw new Error("MONGO_URI is not configured");
   if (!cachedClient) {
     cachedClient = new MongoClient(MONGO_URI, {
       maxPoolSize: 5,
