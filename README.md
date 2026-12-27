@@ -46,7 +46,7 @@ Existing commercial herd monitoring collars (Nedap, SCR by Allflex, Afimilk) cos
                                            ▼
                               ┌──────────────────────────┐
                               │   MongoDB Atlas Cloud    │  (Database: lactoguard)
-                              │   (Cluster0.ohbtqbk)     │  (Collection: telemetry_logs)
+                              │   (Cluster0)     │  (Collection: telemetry_logs)
                               └────────────┬─────────────┘
                                            │
                                            ▼
@@ -204,9 +204,28 @@ DhenuRakshak-AI/
   * Query by Cow ID: `https://dhenurakshak.netlify.app/api/telemetry?cow=COW-102`
   * Query by RFID Tag: `https://dhenurakshak.netlify.app/api/telemetry?rfid=B453E1F6`
 * **MongoDB Atlas Console:**
-  * Cluster: `Cluster0.ohbtqbk.mongodb.net`
+  * Cluster: `Cluster0.mongodb.net`
   * Database: `lactoguard`
   * Collection: `telemetry_logs`
+
+---
+
+## 📌 Project Status, Data & Limitations
+
+LactoGuard is a **prototype built for Smart India Hackathon 2026**.
+
+| Component | Status |
+| :--- | :--- |
+| Ear-tag, bucket-meter and gateway firmware (ESP32, ESP-NOW) | Implemented |
+| Cloud ingestion (Netlify function + MongoDB Atlas) and web dashboard | Implemented |
+| 7–14 day early-warning model (XGBoost, `ai-service/`) | **Trained on synthetic data** |
+
+**Please read this before interpreting any AI output:**
+- The model is trained on a **synthetically generated dataset** (1,500 samples from `ai-service/generate_and_train.py`) to demonstrate the end-to-end pipeline. It has **not** been trained or validated on real cattle or clinical data.
+- Any accuracy figure from that script describes performance on synthetic data only, not real-world detection.
+- This is a decision-support concept, not a diagnostic tool. Suspected cases must be confirmed by a veterinarian with standard tests (e.g. California Mastitis Test, somatic cell count).
+
+**Next steps to make it real:** collect labelled field data with veterinary partners, calibrate EC / pH / temperature thresholds on real milk samples, and validate predictions against lab results before making any deployment claims.
 
 ---
 
